@@ -7,7 +7,7 @@
 
 // 0. Source Grist
 // Document Grist public en lecture. Laisser vide pour utiliser seulement les données locales.
-const GRIST_DOC_ID = "";
+const GRIST_DOC_ID = "aWKNWCMEc9zo"; // https://docs.getgrist.com/aWKNWCMEc9zo/points
 const GRIST_TABLE = "Points";
 const GRIST_DELAI = 6000; // ms avant de renoncer et d'utiliser les données locales
 const elSource = document.getElementById("source-donnees");
@@ -35,12 +35,14 @@ async function chargerDepuisGrist() {
     const valides = [];
     let ignorees = 0;
     lignes.forEach(({ fields: f = {} }) => {
+      // Grist réserve le nom de colonne « id » à son numéro de ligne : la colonne importée s'appelle « id2 »
+      const ident = typeof f.id2 === "string" ? f.id2.trim() : "";
       const lng = Number(f.longitude), lat = Number(f.latitude);
-      const ok = typeof f.id === "string" && f.id.trim() && typeof f.nom === "string" && f.nom.trim()
+      const ok = ident && typeof f.nom === "string" && f.nom.trim()
         && CATEGORIES[f.categorie] && Number.isFinite(lng) && Number.isFinite(lat)
         && Math.abs(lng) <= 180 && Math.abs(lat) <= 90;
       if (!ok) { ignorees++; return; }
-      const base = locaux.get(f.id.trim()) || { id: f.id.trim() };
+      const base = locaux.get(ident) || { id: ident };
       valides.push(Object.assign({}, base, { name: f.nom.trim(), cat: f.categorie, ll: [lng, lat] }));
     });
     if (!valides.length) return { ok: false, raison: "table Grist vide ou illisible" };
