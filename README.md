@@ -40,6 +40,7 @@ Ce projet propose une **carte du monde interactive** pour rendre visibles ces ra
 | [`index0.html`](https://akmadev.github.io/geopolitique-ia/index0.html) | Version 1 : carte, filtres par thème, flux, fiches pays. |
 | [`index1.html`](https://akmadev.github.io/geopolitique-ia/index1.html) | Version 2 : tout ce qui précède, plus une **frise chronologique** (curseur d'année et liste d'événements), un menu « Aller à un pays », un compteur d'acteurs et des adresses partageables (`index1.html#taiwan`). |
 | [`index2.html`](https://akmadev.github.io/geopolitique-ia/index2.html) | Version 3 : **atlas des points de bascule** sur un **globe** qu'on fait tourner à la souris. 22 points, 7 catégories, et une fiche où l'on écrit d'abord son hypothèse avant de révéler l'analyse vérifiée, question par question. |
+| [`index3.html`](https://akmadev.github.io/geopolitique-ia/index3.html) | Version 4 : le globe de la version 3, mais la **liste des points est lue dans une table Grist**. Un badge indique l'origine des données ; si Grist ne répond pas, la page utilise les données locales et le signale. |
 | [`grist/index.html`](https://akmadev.github.io/geopolitique-ia/grist/index.html) | Test d'une **custom view Grist** qui lit et affiche les lignes d'un tableau. |
 
 `index.html` reste identique à la version 1.
@@ -53,6 +54,21 @@ Principe pédagogique : **réfléchir avant de lire**. Chaque fiche propose la m
 Règle de rigueur : aucune réponse n'est inventée. Une information non trouvée avec une source fiable est affichée « Non confirmé — à vérifier ». Pour l'instant, 3 fiches sont documentées (Taïwan, terres rares, Centrafrique) ; les 19 autres sont placées sur le globe mais restent à documenter.
 
 Techniquement, le globe est une projection orthographique de [d3-geo](https://d3js.org/d3-geo), recalculée à chaque mouvement et dessinée en SVG. Pas de moteur 3D.
+
+## Documentation
+
+Le dossier [`docs/`](docs/) décrit le projet, avec des diagrammes Mermaid :
+
+- [`architecture.md`](docs/architecture.md) : les pages, les scripts, les données et leurs dépendances ;
+- [`flux-donnees.md`](docs/flux-donnees.md) : le chemin des données jusqu'à l'écran, y compris la lecture dans Grist ;
+- [`evolution-versions.md`](docs/evolution-versions.md) : ce que chaque version apporte, et pourquoi ;
+- [`sources.md`](docs/sources.md) : la règle de rigueur et l'état des sources.
+
+## La version 4 : les points lus dans Grist
+
+La liste des 22 points (identifiant, nom, catégorie, longitude, latitude) est stockée dans une table `Points` d'un document Grist public. `js/app3.js` la lit au démarrage par l'API de Grist, puis la fusionne avec le contenu des fiches de `data/points.js`. Modifier un nom ou une position dans Grist suffit à le changer sur le globe.
+
+Pour recréer la table : importer [`grist/points.csv`](grist/points.csv) dans un document Grist, nommer la table `Points`, rendre le document lisible par toute personne ayant le lien, puis renseigner son identifiant dans la constante `GRIST_DOC_ID` de `js/app3.js`.
 
 ## Tester la custom view Grist
 
@@ -69,7 +85,7 @@ Le code utilise `grist.ready({ requiredAccess: "read table" })` pour demander l'
 - [ ] Colorer les pays entiers (carte choroplèthe) plutôt que des points.
 - [ ] Des **indicateurs chiffrés** : investissements, nombre de centres de données, part de la production de puces.
 - [ ] Des **sources précises** pour chaque fait (articles, rapports), avec la date de consultation.
-- [ ] Stocker les données dans un tableur (GRIST ou Google Sheets) pour les modifier sans coder.
+- [x] Stocker les données dans un tableur (Grist) pour les modifier sans coder (version 4, liste des points).
 - [ ] Un formulaire pour que les visiteurs proposent des ajouts.
 
 ## Structure du code
@@ -79,17 +95,21 @@ index.html            page principale (version 1)
 index0.html           version 1
 index1.html           version 2
 index2.html           version 3 (globe des points de bascule)
+index3.html           version 4 (globe, points lus dans Grist)
 css/style.css         mise en forme (versions 1 et 2)
 css/style1.css        compléments de style pour la version 2
 css/style2.css        mise en forme de la version 3
 js/app.js             logique de la carte, version 1
 js/app1.js            logique de la carte, version 2
 js/app2.js            logique du globe et des fiches, version 3
+js/app3.js            version 4 : lecture de la table Grist, repli visible sur les données locales
 data/pays.js          données : thèmes, pays, flux
 data/evenements.js    événements datés de la frise (version 2)
 data/points.js        données de la version 3 : catégories, 10 questions, 22 points
 data/countries-110m.json  fond de carte du globe (world-atlas, Natural Earth)
 grist/index.html      test de custom view Grist
+grist/points.csv      les 22 points, pour créer la table Grist de la version 4
+docs/                 documentation (architecture, flux de données, versions, sources)
 ```
 
 ## Lancer le projet en local

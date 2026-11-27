@@ -1,0 +1,23 @@
+id,nom,categorie,longitude,latitude
+ormuz,Détroit d'Ormuz,detroits,56.3,26.5
+suez,Canal de Suez,detroits,32.3,30.5
+malacca,Détroit de Malacca,detroits,101.5,2.5
+panama,Canal de Panama,detroits,-79.7,9.1
+bab,Bab-el-Mandeb,detroits,43.4,12.6
+cobalt,Cobalt du Katanga,ressources,25.5,-10.7
+lithium,Triangle du lithium,ressources,-67,-23
+uranium,Uranium d'Arlit,ressources,7.4,18.7
+gaz,Gaz russe vers l'Europe,ressources,15.5,55
+terresrares,Terres rares — le raffinage chinois,ressources,109.8,40.6
+marseille,Câbles sous-marins — Marseille,numerique,5.37,43.3
+singapour,Câbles sous-marins — Singapour,numerique,103.85,1.29
+ashburn,Data centers — Virginie du Nord,numerique,-77.5,39
+piree,Port du Pirée,numerique,23.65,37.94
+dollar,Le dollar comme monnaie de réserve,finance,-74,40.7
+swift,SWIFT,finance,4.35,50.85
+gerd,Barrage de la Renaissance (GERD),eau,35.1,11.2
+odessa,Céréales et mer Noire,eau,30.73,46.48
+uit,Normes techniques mondiales (UIT),savoir,6.14,46.22
+svalley,Talents en IA — Silicon Valley,savoir,-122.1,37.4
+taiwan,Taïwan — le goulot des semi-conducteurs,savoir,120.68,24.15
+rca,Centrafrique — le glacis français,influence,20.9,6.6
