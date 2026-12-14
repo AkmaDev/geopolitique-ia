@@ -34,6 +34,14 @@
           description: "Faites glisser pour tourner le globe, utilisez + et − pour zoomer. Chaque cercle est un point de bascule : cliquez dessus pour ouvrir sa fiche.",
           side: "left",
           align: "center",
+          onNextClick: () => {
+            // Sur petit écran, la légende est repliée : on la déplie pour montrer les couleurs.
+            if (typeof etat !== "undefined" && typeof dessinerLegende === "function" && !etat.legendeDepliee) {
+              etat.legendeDepliee = true;
+              dessinerLegende();
+            }
+            setTimeout(() => visite.moveNext(), 250);
+          },
         },
       },
       {
@@ -86,11 +94,10 @@
   }
 
   // Bouton « ? » pour relancer la visite.
-  const nav = document.querySelector("nav.versions");
-  if (nav) {
+  function creerBouton(classe) {
     const bouton = document.createElement("button");
     bouton.type = "button";
-    bouton.className = "bouton-visite";
+    bouton.className = classe;
     bouton.textContent = "?";
     bouton.title = "Revoir la visite guidée";
     bouton.setAttribute("aria-label", "Revoir la visite guidée");
@@ -98,7 +105,23 @@
       if (typeof fermerFiche === "function") fermerFiche();
       visite.drive();
     });
-    nav.appendChild(bouton);
+    return bouton;
+  }
+
+  const nav = document.querySelector("nav.versions");
+  if (nav) nav.appendChild(creerBouton("bouton-visite"));
+
+  // Sur téléphone, la fiche s'ouvre en plein écran et cache la barre des versions :
+  // on ajoute un second « ? » dans l'en-tête de la fiche (affiché seulement sur petit écran, voir css/visite.css).
+  // La fiche est redessinée à chaque changement, d'où l'observateur qui remet le bouton en place.
+  const fiche = document.getElementById("fiche");
+  if (fiche) {
+    const ajouterDansFiche = () => {
+      const entete = fiche.querySelector(".fiche-entete");
+      if (entete && !entete.querySelector(".bouton-visite-fiche")) entete.appendChild(creerBouton("bouton-visite-fiche"));
+    };
+    new MutationObserver(ajouterDansFiche).observe(fiche, { childList: true });
+    ajouterDansFiche();
   }
 
   lancerQuandPret();

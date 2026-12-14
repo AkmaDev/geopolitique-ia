@@ -74,3 +74,28 @@
   vertical-align: middle;
 }
 .bouton-visite:hover { border-color: var(--texte-titre, #f2ece0); }
+
+/* Second « ? » dans l'en-tête de la fiche : seulement sur petit écran, où la fiche cache la barre des versions.
+   Placé à gauche de la croix ✕ (30 px de large, marge droite de 16 px sur mobile). */
+.bouton-visite-fiche { display: none; }
+
+@media (max-width: 760px) {
+  .bouton-visite-fiche {
+    display: block;
+    position: absolute;
+    top: 20px;
+    right: 54px;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--bouton-bord, #c9c0ad);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--gris-2, #6b6557);
+    font-family: var(--mono, monospace);
+    font-size: 13px;
+    padding: 0;
+    cursor: pointer;
+  }
+  /* Laisse la place au « ? » pour que le titre de la fiche ne passe pas dessous */
+  .fiche-entete > :first-child { padding-right: 40px; }
+}
