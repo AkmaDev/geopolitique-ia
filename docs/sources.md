@@ -31,9 +31,14 @@ Les 16 événements de `data/evenements.js` reprennent des faits déjà présent
 | Terres rares — le raffinage chinois | 6 sur 10 | 4 | Contrôles à l'export chinois 2025-2026 ; déclaration du sommet de l'OTAN de juin 2025 ; analyse du CSIS ; programmes FORGE, Project Vault, Critical Raw Materials Act |
 | Taïwan — le goulot des semi-conducteurs | 6 sur 10 | 4 | Règles d'export américaines d'octobre 2024 ; CHIPS and Science Act ; estimation de Bloomberg Economics ; rendements de TSMC Arizona (février 2026) |
 | Centrafrique — le glacis français | 4 sur 10 | 6 | Travaux sur la « cellule africaine » de l'Élysée ; procédures de l'affaire Elf ; affaire des diamants (1979) |
-| 19 autres points | 0 | — | Placés sur le globe, fiches à documenter |
+| Détroit d'Ormuz | 5 sur 10 | 5 | AIE et EIA (volumes 2025) ; ABN AMRO (prix 2026) ; Scientific American (hélium) ; The Register (drones sur AWS, mars 2026) ; Reuters (13 décembre 2026) |
+| Canal de Panama | 4 sur 10 | 6 | Al Jazeera (arrêt du 29 janvier 2026) ; Tico Times ; gCaptain ; Newsroom Panama |
+| Cobalt du Katanga | 5 sur 10 | 5 | S&P Global (suspension du 30 novembre 2026) ; Benchmark ; The Variables ; Mining.com, SMM ; South China Morning Post |
+| Data centers — Virginie du Nord | 6 sur 10 | 4 | Comté de Loudoun (tableau de bord, mars 2026) ; Broadband Breakfast ; Chip Dispatch, MLQ |
+| Talents en IA — Silicon Valley | 3 sur 10 | 7 | Fragomen ; Forbes (1er octobre 2026) ; Startup Fortune d'après Bloomberg ; Rest of World |
+| 14 autres points | 0 | — | Placés sur le globe, fiches à documenter |
 
-Les références de ces trois fiches sont citées par leur nom, sans lien ni date de consultation : c'est la prochaine étape de traçabilité.
+Les références des trois premières fiches sont citées par leur nom, sans lien ni date de consultation. Les cinq fiches de décembre 2026 citent la source et sa date de publication ; certaines sont des sources secondaires (presse spécialisée) et devront être recoupées avec les sources primaires.
 
 ### Fonds de carte
 
@@ -44,11 +49,11 @@ Les références de ces trois fiches sont citées par leur nom, sans lien ni dat
 
 ```mermaid
 pie title Questions des fiches de points de bascule (22 × 10)
-    "Renseignées et sourcées" : 16
-    "Non confirmées (TBC)" : 14
-    "Fiches pas encore documentées" : 190
+    "Renseignées et sourcées" : 39
+    "Non confirmées (TBC)" : 41
+    "Fiches pas encore documentées" : 140
 ```
 
 1. Ajouter un lien et une date de consultation à chaque référence des trois fiches documentées.
 2. Remplacer les liens Wikipédia de `pays.js` par des sources primaires (rapports, textes officiels, articles de presse datés).
-3. Documenter les 19 points restants en suivant la même règle.
+3. Documenter les 14 points restants en suivant la même règle.

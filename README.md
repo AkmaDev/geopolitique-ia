@@ -51,7 +51,7 @@ La version 3 élargit la question. L'IA n'est qu'un cas d'un phénomène plus g�
 
 Principe pédagogique : **réfléchir avant de lire**. Chaque fiche propose la même grille de 10 questions (ressources réelles, position, qui a intérêt, test de rupture, asymétrie, contre-stratégies, etc.). On écrit son hypothèse, puis on révèle l'analyse et on compare. Pas de score, pas de compte : la progression et les hypothèses restent dans le navigateur (`localStorage`).
 
-Règle de rigueur : aucune réponse n'est inventée. Une information non trouvée avec une source fiable est affichée « Non confirmé — à vérifier ». Pour l'instant, 3 fiches sont documentées (Taïwan, terres rares, Centrafrique) ; les 19 autres sont placées sur le globe mais restent à documenter.
+Règle de rigueur : aucune réponse n'est inventée. Une information non trouvée avec une source fiable est affichée « Non confirmé — à vérifier ». Pour l'instant, 8 fiches sont documentées : Taïwan, terres rares, Centrafrique, puis, en décembre 2026, cinq points choisis pour leur actualité (détroit d'Ormuz, canal de Panama, cobalt du Katanga, data centers de Virginie du Nord, talents de la Silicon Valley). Les 14 autres sont placées sur le globe mais restent à documenter.
 
 Techniquement, le globe est une projection orthographique de [d3-geo](https://d3js.org/d3-geo), recalculée à chaque mouvement et dessinée en SVG. Pas de moteur 3D.
 
