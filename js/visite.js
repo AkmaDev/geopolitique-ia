@@ -1,6 +1,7 @@
 // Visite guidée du globe (versions 3 et 4), construite avec Driver.js.
 // Elle se lance à chaque visite, une fois les points affichés sur le globe.
-// Le bouton « ? » permet de la relancer ; la croix permet de la passer.
+// Le bouton « ? » permet de la relancer ; « Passer la visite », la croix ou Échap permettent de l'arrêter.
+// L'élément mis en lumière reste utilisable (tourner le globe, écrire son hypothèse) ; le reste de la page est inactif.
 // Elle s'appuie sur ouvrirPoint(), défini dans js/app2.js et js/app3.js.
 
 (function () {
@@ -18,7 +19,19 @@
     allowClose: true,
     stagePadding: 8,
     stageRadius: 6,
-    disableActiveInteraction: true,
+    disableActiveInteraction: false,
+    overlayClickBehavior: "none", // un clic hors de l'élément ne ferme pas la visite par erreur
+    onPopoverRender: (popover, { state }) => {
+      // Bouton texte « Passer la visite », sauf à la dernière étape (où « Explorer » termine déjà).
+      if (!visite.isLastStep() && popover.footer) {
+        const passer = document.createElement("button");
+        passer.type = "button";
+        passer.className = "visite-passer";
+        passer.textContent = "Passer la visite";
+        passer.addEventListener("click", () => visite.destroy());
+        popover.footer.insertBefore(passer, popover.footer.firstChild);
+      }
+    },
     steps: [
       {
         popover: {
@@ -31,7 +44,7 @@
         element: "#globe",
         popover: {
           title: "Le globe",
-          description: "Faites glisser pour tourner le globe, utilisez + et − pour zoomer. Chaque cercle est un point de bascule : cliquez dessus pour ouvrir sa fiche.",
+          description: "Essayez : faites glisser pour tourner le globe. Chaque cercle est un point de bascule, un lieu dont dépend une partie du monde. Plus tard, cliquez sur un cercle pour ouvrir sa fiche.",
           side: "left",
           align: "center",
           onNextClick: () => {
@@ -62,7 +75,7 @@
         element: "#fiche .hypothese",
         popover: {
           title: "Avant de lire, votre hypothèse",
-          description: "Écrivez d'où vient, selon vous, le levier de ce point. Rien n'est corrigé, rien n'est noté : c'est votre point de départ.",
+          description: "Avant de lire l'analyse, devinez pourquoi des puissances voudraient contrôler ce lieu. Essayez ici : rien n'est noté, c'est votre point de départ.",
           side: "left",
           align: "start",
         },

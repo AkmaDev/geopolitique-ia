@@ -99,3 +99,15 @@
   /* Laisse la place au « ? » pour que le titre de la fiche ne passe pas dessous */
   .fiche-entete > :first-child { padding-right: 40px; }
 }
+
+/* Bouton texte « Passer la visite », à gauche du pied de la bulle */
+.driver-popover.visite .driver-popover-footer .visite-passer {
+  border: none;
+  background: transparent;
+  color: #7a7465;
+  padding: 7px 0;
+  margin-right: auto;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.driver-popover.visite .driver-popover-footer .visite-passer:hover { color: var(--encre, #1b1a17); }

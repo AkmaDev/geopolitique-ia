@@ -518,7 +518,7 @@ function dessinerFiche(entree) {
       '<p class="brief">' + echapper(p.brief || "Point identifié dans l'atlas. Analyse vérifiée non encore établie.") + "</p>" +
       '<div class="hypothese">' +
         '<div class="label">Avant de lire — votre hypothèse</div>' +
-        "<p>D'où vient le levier de ce point, selon vous ? Une ou deux phrases suffisent. Rien n'est corrigé, rien n'est noté.</p>" +
+        "<p>Pourquoi des puissances voudraient-elles contrôler ce lieu ? Pour ce qu'il possède, ou pour sa position ? Une ou deux phrases suffisent. Rien n'est noté.</p>" +
         '<textarea id="note" placeholder="Écrire ici…">' + echapper(etat.notes[p.id] || "") + "</textarea>" +
       "</div>";
 

@@ -33,7 +33,7 @@ const POINTS = [
   {
     id: "ormuz", name: "Détroit d'Ormuz", cat: "detroits", ll: [56.3, 26.5],
     brief: "Avant la guerre de 2026, environ un cinquième du pétrole consommé dans le monde passait par ce détroit.",
-    verdict: "Le levier de l'Iran n'est pas de posséder le pétrole du Golfe, mais de pouvoir l'empêcher de sortir. Et l'IA y est exposée plus qu'on ne le croit.",
+    verdict: "Le pouvoir de l'Iran ne vient pas du pétrole du Golfe, mais de sa capacité à l'empêcher de sortir. Et l'IA y est exposée plus qu'on ne le croit.",
     answers: [
       "Le détroit ne produit rien lui-même. Sa valeur tient à ce qui le traverse : en 2025, environ 20 millions de barils de pétrole par jour, dont près de 15 millions de brut (environ 34 % du commerce mondial de brut), et environ 19 % du commerce mondial de gaz naturel liquéfié, surtout qatari.",
       "Une sortie obligée pour les producteurs du Golfe. Ces flux représentaient plus d'un quart du commerce maritime mondial de pétrole et environ un cinquième de la consommation mondiale. Lien direct avec l'IA : le Qatar fournit environ un tiers de l'hélium mondial, un sous-produit de son gaz, indispensable à la fabrication des puces. Quand le gaz s'arrête, l'hélium s'arrête aussi.",
