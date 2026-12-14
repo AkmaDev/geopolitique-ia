@@ -41,6 +41,7 @@ Ce projet propose une **carte du monde interactive** pour rendre visibles ces ra
 | [`index1.html`](https://akmadev.github.io/geopolitique-ia/index1.html) | Version 2 : tout ce qui précède, plus une **frise chronologique** (curseur d'année et liste d'événements), un menu « Aller à un pays », un compteur d'acteurs et des adresses partageables (`index1.html#taiwan`). |
 | [`index2.html`](https://akmadev.github.io/geopolitique-ia/index2.html) | Version 3 : **atlas des points de bascule** sur un **globe** qu'on fait tourner à la souris. 22 points, 7 catégories, et une fiche où l'on écrit d'abord son hypothèse avant de révéler l'analyse vérifiée, question par question. |
 | [`index3.html`](https://akmadev.github.io/geopolitique-ia/index3.html) | Version 4 : le globe de la version 3, mais la **liste des points est lue dans une table Grist**. Un badge indique l'origine des données ; si Grist ne répond pas, la page utilise les données locales et le signale. |
+| Visite guidée (versions 3 et 4) | À l'arrivée, une **visite en 5 bulles** (bibliothèque [Driver.js](https://driverjs.com/)) montre le globe, la légende, l'hypothèse à écrire puis l'analyse à révéler, sur la fiche d'Ormuz. Elle se relance avec le bouton « ? » et se passe avec la croix. |
 | [`grist/index.html`](https://akmadev.github.io/geopolitique-ia/grist/index.html) | Test d'une **custom view Grist** qui lit et affiche les lignes d'un tableau. |
 
 `index.html` reste identique à la version 1.
@@ -103,6 +104,8 @@ js/app.js             logique de la carte, version 1
 js/app1.js            logique de la carte, version 2
 js/app2.js            logique du globe et des fiches, version 3
 js/app3.js            version 4 : lecture de la table Grist, repli visible sur les données locales
+js/visite.js          visite guidée des versions 3 et 4 (Driver.js)
+css/visite.css        habillage de la visite guidée
 data/pays.js          données : thèmes, pays, flux
 data/evenements.js    événements datés de la frise (version 2)
 data/points.js        données de la version 3 : catégories, 10 questions, 22 points
